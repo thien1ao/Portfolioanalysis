@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage{eurosym}
+\usepackage{csquotes}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup[table]{justification=centering}
+\captionsetup[figure]{justification=centering}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{plots/}}
+\captionsetup{font=small, labelfont=bf}
+\setlength{\parindent}{0pt}
+
+\newcommand{\pct}{\,\%}
+
+\begin{document}
+\section{Übersicht}
+
+Die historischen Kursdaten wurden von Yahoo Finance mithilfe der Python-Bibliothek \texttt{yfinance} bezogen. Der Untersuchungszeitraum beläuft sich vom 04.01.2021 bis 30.12.2025  und umfasst 1274 Handelstage. Die Auswahl der Aktien erfolgte unter  Berücksichtigung der Branchenzugehörigkeit, wobei \textbf{Siemens} (Industrie), \textbf{Continental} (Automobilzulieferer) und \textbf{SAP} (Software) herangezogen wurden. Ergänzend zu den Aktien wurden deutsche Staatsanleihen sowie Rohstoffanlagen in Form von Gold und einem breit diversifizierten Rohstoff-ETF aufgenommen. 
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Übersicht der Finanzinstrumente}
+	\label{tab:instruments}
+	\begin{tabular}{llll}
+		\toprule
+		\textbf{Name} & \textbf{Ticker} & \textbf{Anlageklasse} & \textbf{Instrument} \\
+		\midrule
+		Siemens        & SIE.DE  & Aktie     & Siemens AG \\
+		Continental    & CON.DE  & Aktie     & Continental AG \\
+		SAP            & SAP.DE  & Aktie     & SAP SE \\
+		\midrule
+		Bundesanleihen & EXHA.DE & Anleihen  & iShares eb.rexx Government Germany \\
+		\midrule
+		Gold           & 4GLD.DE & Rohstoffe & Xetra-Gold \\
+		Rohstoff-Index & EXXY.DE & Rohstoffe & iShares Diversified Commodity Swap \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Zur Berechnung der Performance- und Risikokennzahlen werden der \textbf{DAX} (\texttt{\textasciicircum GDAXI}) als Referenzindex und die tägliche Euro Short-Term Rate (\euro STR) der Europäischen Zentralbank als risikofreier Zinssatz (ECB Data Portal, Serie \texttt{EST.B.EU000A2X2A25.WT}) verwendet. Die Jahresdurchschnitte betragen $-0{,}57$\pct\ (2021), $-0{,}01$\pct\ (2022), 3{,}21\pct\ (2023),
+3{,}65\pct\ (2024) und 2{,}18\pct\ (2025). \\
+
+Die Kursentwicklungen dieser Anlagen wurden in ihrem Verlauf festgehalten und auf einen gemeinsamen Startwert von 100 zum
+04.01.2021 normiert. Den täglichen Verlauf dieser Anlagenkurse und die Wertentwicklung des DAX werden nun im selben Diagramm gegenübergestellt.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{plots/kursverlauf.png}
+	\caption{Normierte Kursentwicklung der untersuchten Anlagen und des DAX \\ vom 04.01.2021 bis zum 30.12.2025}
+	\label{fig:kursverlauf}
+\end{figure}
+
+\small{\textbf{Hinweis:} Für alle Anlagen werden bereinigte Schlusskurse  (\textit{Adjusted Close}) verwendet, die um Dividendenzahlungen und Aktiensplits korrigiert sind und
+somit die Gesamtrendite abbilden.}
+
+\subsection{Rendite und Risiko im Zeitraum 2021 bis 2025}
+\label{sec:anlageklassen}
+Die Grundlage der Analyse bilden die täglichen Renditen der sechs Einzelanlagen. Um die Kennzahlen vergleichbar zu machen, werden Rendite und Volatilität mit der üblichen Konvention von 252 Handelstagen pro Jahr annualisiert. Die annualisierte Rendite wird als geometrische Durchschnittsrendite berechnet und berücksichtigt damit den Zinseszinseffekt über den gesamten Zeitraum. Zusätzlich wird die Sharpe Ratio berechnet. Sie dient als zentraler Indikator der risikoadjustierten Performance und zeigt, wie effizient eine Anlage Renditen im Verhältnis zum eingegangenen Risiko erwirtschaftet.
+
+\begin{table}[H]
+	\centering
+	\caption{Kennzahlen der Einzelanlagen}
+	\label{tab:einzelanlagen}
+	\small
+	\begin{tabular}{lrrrrr}
+		\toprule
+		& Gesamt- & Rendite & Volatilität & Max. & Sharpe \\
+		& rendite & p.\,a. & p.\,a. & Drawdown & Ratio \\
+		\midrule
+		Siemens        & 132{,}5\pct & 18{,}2\pct & 29{,}2\pct & $-39{,}0$\pct & 0{,}66 \\
+		Continental    &   0{,}7\pct &  0{,}1\pct & 34{,}6\pct & $-60{,}1$\pct & 0{,}13 \\
+		SAP            & 114{,}8\pct & 16{,}3\pct & 24{,}3\pct & $-35{,}4$\pct & 0{,}67 \\
+		\midrule
+		Bundesanleihen & $-8{,}6$\pct & $-1{,}8$\pct & 4{,}3\pct & $-15{,}3$\pct & $-0{,}79$ \\
+		\midrule
+		Gold           & 136{,}7\pct & 18{,}6\pct & 14{,}0\pct & $-12{,}7$\pct & 1{,}17 \\
+		Rohstoff-Index &  67{,}7\pct & 10{,}8\pct & 16{,}4\pct & $-28{,}0$\pct & 0{,}60 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Die Ergebnisse aus Tabelle~\ref{tab:einzelanlagen} zeigen, dass sich die sechs Einzelanlagen im Betrachtungszeitraum deutlich in Rendite und Risiko unterscheiden. Besonders auffällig ist die Entwicklung von Gold. Es liefert nicht nur die höchste Gesamtrendite von $136{,}7\pct$, sondern weist mit $14{,}0\pct$ auch eine vergleichsweise geringe Volatilität sowie mit $-12{,}7\pct$ den geringsten maximalen Drawdown aller Anlagen auf. Folglich erzielt Gold mit einer Sharpe Ratio von 1{,}17 die beste risikoadjustierte Performance. Der Rohstoff-Index erreicht dagegen mit $67{,}7\pct$ nur etwa die Hälfte der Gesamtrendite von Gold, bei höherer Volatilität ($16{,}4\pct$) und einem mehr als doppelt so hohen Drawdown ($-28{,}0\pct$). Dieser Unterschied lässt sich darauf zurückführen, dass Gold insbesondere in wirtschaftlich unsicheren Zeiten als wertstabile Anlage gilt, während ein breiter Rohstoff-Index stark von konjunktursensitiven Komponenten wie Energie und Industriemetallen geprägt ist. \\
+
+Im Aktiensegment zeigt sich ein heterogenes Bild. Den hohen Renditen von Siemens $132{,}5\pct$ und SAP $114{,}8\pct$ steht die nahezu stagnierende Entwicklung von Continental $0{,}7\pct$ gegenüber. Gleichzeitig weist Continental mit $34{,}6\pct$ die höchste Volatilität und mit $-60{,}1\pct$ den größten maximalen Drawdown. Somit wurde das höhere Risiko  nicht durch eine höhere Rendite kompensiert. \\
+
+Bundesanleihen weisen als einzige Anlage eine negative Gesamtrendite von $-8{,}6$\pct auf und erzielen mit $-0{,}79$ die niedrigste Sharpe Ratio aller betrachteten Anlagen. Da sie als sehr sichere Anlage gelten, ist dieses Ergebnis zunächst überraschend. Es lässt sich jedoch durch die Zinsentwicklung im Betrachtungszeitraum erklären: Zu Beginn lagen die Renditen deutscher Staatsanleihen nahe null bzw. im negativen Bereich, sodass die Kuponerträge kaum einen Puffer gegen Kursverluste boten. Mit dem deutlichen Zinsanstieg ab 2022 fielen die Anleihekurse aufgrund des inversen Zusammenhangs zwischen Zins und Kurs erheblich. Die geringe Volatilität von 4{,}3\pct ist typisch für Staatsanleihen hoher Bonität. Der maximale Drawdown von $-15{,}3$\pct erscheint im Vergleich zu den Aktien zwar moderat, stellt für diese Anlageklasse jedoch einen außergewöhnlich starken Rückgang dar.
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\textwidth]{Korrelationsmatrix.png}
+	\caption{Korrelationsmatrix der täglichen Renditen, 2021--2025}
+	\label{fig:korrelation_gesamt}
+\end{figure}
+
+Nach der Klassifikation in Tabelle~\ref{tab:korrelation_staerke} sind die
+drei Aktien untereinander mittel bis hoch korreliert (0{,}30 bis 0{,}52),
+während die Korrelationen zwischen Aktien und Anleihen, Gold oder Rohstoffen
+vernachlässigbar bis gering sind ($-0{,}13$ bis $0{,}02$). Diese Anlagen
+bieten damit ein hohes Diversifikationspotenzial gegenüber Aktien. Ob es auch
+in der Stressphase 2022 Bestand hatte, wird in den
+Abschnitten~\ref{sec:teilperioden} und~\ref{sec:rollierend} untersucht.
+
+% -----------------------------------------------------
+\subsection{Portfolios A, B und C im Gesamtzeitraum}
+\label{sec:portfolios}
+% -----------------------------------------------------
+
+Untersucht werden drei Portfolios mit festen Zielgewichten
+(Tabelle~\ref{tab:gewichte}). Portfolio \textbf{A} besteht ausschließlich aus den drei Aktien. Portfolio \textbf{B} ergänzt die Aktien um 40\pct\ Bundesanleihen und entspricht damit der 60/40-Aktien-Anleihen-Aufteilung. Portfolio \textbf{C} bezieht zusätzlich Gold und den Rohstoffindex ein und ist damit über alle drei Anlageklassen gestreut.
+
+\begin{table}[H]
+	\centering
+	\caption{Zielgewichte der Portfolios}
+	\label{tab:gewichte}
+	\small
+	\begin{tabular}{lrrr}
+		\toprule
+		& A: Aktien & B: Aktien-Anleihen & C: Diversifiziert \\
+		\midrule
+		Siemens        & 33{,}3\pct & 20\pct & 20\pct \\
+		Continental    & 33{,}3\pct & 20\pct & 20\pct \\
+		SAP            & 33{,}3\pct & 20\pct & 20\pct \\
+		Bundesanleihen & --         & 40\pct & 20\pct \\
+		Gold           & --         & --     & 10\pct \\
+		Rohstoff-Index & --         & --     & 10\pct \\
+		\midrule
+		Aktien / Anleihen / Rohstoffe & 100/0/0 & 60/40/0 & 60/20/20 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Tabelle~\ref{tab:portfolios} vergleicht die drei Portfolios mit dem DAX über
+den Gesamtzeitraum.
+
+\begin{table}[H]
+    \centering
+    \caption{Kennzahlen der Portfolios und des DAX, 2021--2025}
+    \label{tab:portfolios}
+    \small
+    \begin{tabular}{lrrrr}
+        \toprule
+        & A: Aktien & B: Aktien-Anleihen & C: Diversifiziert & DAX \\
+        \midrule
+        Gesamtrendite          & 82{,}6\pct & 41{,}4\pct & 67{,}1\pct & 78{,}4\pct \\
+        Rendite p.\,a.         & 12{,}7\pct &  7{,}1\pct & 10{,}7\pct & 12{,}1\pct \\
+        Volatilität p.\,a.     & 23{,}3\pct & 13{,}9\pct & 14{,}0\pct & 16{,}6\pct \\
+        Max. Drawdown          & $-42{,}1$\pct & $-30{,}9$\pct & $-27{,}0$\pct & $-26{,}4$\pct \\
+        Sharpe Ratio           & 0{,}56 & 0{,}44 & 0{,}68 & 0{,}67 \\
+        VaR 95\pct\ (1 Tag)    & 2{,}3\pct & 1{,}4\pct & 1{,}4\pct & 1{,}7\pct \\
+        CVaR 95\pct\ (1 Tag)   & 3{,}3\pct & 2{,}0\pct & 2{,}0\pct & 2{,}4\pct \\
+        Diversifikationsquote  & 1{,}26 & 1{,}39 & 1{,}53 & -- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Portfolio A erzielte mit 12{,}7\pct\ p.\,a. die höchste Rendite und liegt damit
+leicht über dem DAX. Dafür trug es mit einer Volatilität von 23{,}3\pct\ und
+einem maximalen Drawdown von $-42{,}1$\pct\ das mit Abstand höchste Risiko. Die
+Sharpe Ratio von 0{,}56 zeigt, dass die Mehrrendite das zusätzliche Risiko
+nicht ausgleicht: Drei Einzelaktien stellen eine Konzentration und keine
+ausreichende Diversifikation dar.
+
+Portfolio B senkt die Volatilität durch die Beimischung von 40\pct\
+Bundesanleihen auf 13{,}9\pct, verliert jedoch überproportional an Rendite
+(7{,}1\pct\ p.\,a.) und weist mit 0{,}44 die niedrigste Sharpe Ratio auf. Der
+maximale Drawdown von $-30{,}9$\pct\ ist sogar tiefer als beim DAX. Die
+Anleihen haben ihre Rolle als Stabilisator im Untersuchungszeitraum somit nicht
+erfüllt.
+
+Portfolio C erreicht bei nahezu identischer Volatilität wie B (14{,}0\pct)
+eine um 3{,}6 Prozentpunkte höhere Rendite und die höchste Sharpe Ratio der
+drei Portfolios (0{,}68). Es liegt damit auf dem Niveau des DAX (0{,}67), bei
+geringerer Volatilität. Auch die Diversifikationsquote steigt von A über B zu C
+von 1{,}26 auf 1{,}53. Abbildung~\ref{fig:wertentwicklung} und
+Abbildung~\ref{fig:drawdown} zeigen die Wertentwicklung und die Drawdowns im
+Zeitverlauf.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{wertentwicklung.png}
+    \caption{Wertentwicklung von 1\,\euro{} in den Portfolios und im DAX}
+    \label{fig:wertentwicklung}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{drawdown.png}
+    \caption{Drawdowns der Portfolios und des DAX}
+    \label{fig:drawdown}
+\end{figure}
+
+Die Wertentwicklung verdeutlicht, dass sich die Unterschiede zwischen den
+Portfolios vor allem im Jahr 2022 herausgebildet haben. Portfolio A fiel bis
+Herbst 2022 um mehr als 40\pct, während C und der DAX mit rund $-26$\pct\
+deutlich weniger verloren. In der anschließenden Erholung holte A diesen
+Rückstand wieder auf, B blieb dagegen dauerhaft hinter den übrigen
+Anlagen zurück.
+
+Ein genauerer Blick auf die Risikostruktur zeigt allerdings eine Grenze der
+Diversifikation (Abbildung~\ref{fig:risikobeitrag}). Der Risikobeitrag einer
+Anlage misst, welcher Anteil der Portfoliovarianz auf sie entfällt:
+\begin{equation}
+    RC_i = \frac{w_i \, (\Sigma w)_i}{w^\top \Sigma \, w} .
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{risikobeitrag.png}
+    \caption{Gewichte und Risikobeiträge der Anlagen in den Portfolios}
+    \label{fig:risikobeitrag}
+\end{figure}
+
+In allen drei Portfolios entfällt praktisch das gesamte Risiko auf die Aktien.
+In Portfolio B tragen die Anleihen bei einem Gewicht von 40\pct\ nur 0{,}2\pct\
+zum Risiko bei, in Portfolio C entfallen auf Anleihen, Gold und Rohstoffe
+zusammen nur rund 2\pct\ des Risikos, obwohl sie 40\pct\ des Kapitals
+ausmachen. Allein Continental verursacht mit einem Gewicht von 20\pct\ rund
+40\pct\ des Risikos. Die Beimischung niedrig korrelierter Anlagen senkt also
+das Gesamtrisiko, verändert aber nicht, woher das verbleibende Risiko stammt:
+Es bleibt ein Aktienrisiko.
+
+% -----------------------------------------------------
+\subsection{Teilperioden und das Jahr 2022}
+\label{sec:teilperioden}
+% -----------------------------------------------------
+
+Um die Stabilität der Ergebnisse zu prüfen, wird der Untersuchungszeitraum in
+drei Teilperioden zerlegt: das Aufschwungjahr 2021, das Krisenjahr 2022 und die
+Erholungsphase 2023--2025 (Tabelle~\ref{tab:teilperioden}).
+
+\begin{table}[H]
+    \centering
+    \caption{Kennzahlen der Portfolios und des DAX in den Teilperioden}
+    \label{tab:teilperioden}
+    \small
+    \begin{tabular}{llrrrr}
+        \toprule
+        Periode & Portfolio & Rendite p.\,a. & Volatilität p.\,a. & Max. Drawdown & Sharpe Ratio \\
+        \midrule
+        \multirow{4}{*}{2021}
+            & A   &  13{,}5\pct & 19{,}9\pct & $-11{,}1$\pct & 0{,}76 \\
+            & B   &   7{,}3\pct & 12{,}0\pct &  $-6{,}7$\pct & 0{,}69 \\
+            & C   &  11{,}3\pct & 12{,}6\pct &  $-7{,}8$\pct & 0{,}95 \\
+            & DAX &  15{,}6\pct & 14{,}4\pct &  $-7{,}1$\pct & 1{,}12 \\
+        \midrule
+        \multirow{4}{*}{2022}
+            & A   & $-22{,}5$\pct & 31{,}2\pct & $-40{,}2$\pct & $-0{,}66$ \\
+            & B   & $-17{,}9$\pct & 18{,}7\pct & $-29{,}5$\pct & $-0{,}96$ \\
+            & C   & $-13{,}2$\pct & 18{,}1\pct & $-25{,}3$\pct & $-0{,}69$ \\
+            & DAX & $-12{,}1$\pct & 23{,}3\pct & $-26{,}4$\pct & $-0{,}44$ \\
+        \midrule
+        \multirow{4}{*}{2023--2025}
+            & A   &  27{,}5\pct & 21{,}1\pct & $-20{,}1$\pct & 1{,}11 \\
+            & B   &  17{,}1\pct & 12{,}5\pct & $-12{,}1$\pct & 1{,}09 \\
+            & C   &  20{,}0\pct & 12{,}7\pct & $-13{,}5$\pct & 1{,}26 \\
+            & DAX &  20{,}5\pct & 14{,}4\pct & $-16{,}0$\pct & 1{,}16 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Das Jahr 2022 war für alle Portfolios das entscheidende. Steigende Zinsen
+belasteten gleichzeitig Aktien und Anleihen: Siemens verlor 12{,}7\pct, SAP
+20{,}7\pct\ und Continental 37{,}1\pct; die Bundesanleihen fielen mit
+$-12{,}5$\pct\ fast so stark wie Siemens. Positive Renditen erzielten nur Gold
+($+7{,}1$\pct) und der Rohstoffindex ($+20{,}8$\pct).
+
+Entsprechend verlor Portfolio B mit $-17{,}9$\pct\ deutlich mehr als
+Portfolio C ($-13{,}2$\pct): Die Anleihen in B fielen gemeinsam mit den Aktien,
+während Gold und Rohstoffe in C einen Teil der Verluste ausglichen. Der DAX
+verlor mit $-12{,}1$\pct\ am wenigsten. In den Jahren 2021 und 2022 erzielte
+der DAX die höchste Sharpe Ratio; Portfolio C übertrifft ihn erst in der
+Periode 2023--2025. Der Vorsprung von C im Gesamtzeitraum ist somit kein
+stabiles Ergebnis über alle Marktphasen hinweg.\footnote{Negative Sharpe
+Ratios sind nur eingeschränkt vergleichbar, da bei negativer Überschussrendite
+eine höhere Volatilität den Quotienten verbessert.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.32\textwidth]{Korrelationsmatrix_2021.png}\hfill
+    \includegraphics[width=0.32\textwidth]{Korrelationsmatrix_2022.png}\hfill
+    \includegraphics[width=0.32\textwidth]{Korrelationsmatrix_2023-2025.png}
+    \caption{Korrelationsmatrizen der täglichen Renditen in den Teilperioden
+             2021, 2022 und 2023--2025}
+    \label{fig:korrelation_perioden}
+\end{figure}
+
+Die Korrelationsmatrizen der Teilperioden
+(Abbildung~\ref{fig:korrelation_perioden}) zeigen, warum die Aktien in 2022
+kaum Schutz voreinander boten: Die durchschnittliche Korrelation zwischen den
+drei Aktien stieg von 0{,}38 im Jahr 2021 auf 0{,}61 im Jahr 2022 und sank
+danach wieder auf 0{,}37. In der Krise bewegten sich die Aktien also deutlich
+stärker im Gleichschritt. Die Korrelation zwischen Aktien und Anleihen blieb
+auf Tagesbasis dagegen auch 2022 nahe null ($-0{,}09$ bis $0{,}14$). Das
+Versagen der Anleihen ist daher weniger auf eine hohe Korrelation als auf ihre
+eigene negative Rendite zurückzuführen: Eine niedrige Korrelation schützt nicht,
+wenn beide Anlagen über das Jahr hinweg an Wert verlieren.
+
+% -----------------------------------------------------
+\subsection{Rollierende Korrelationen}
+\label{sec:rollierend}
+% -----------------------------------------------------
+
+Korrelationen über ganze Jahre können kurzfristige Veränderungen verdecken.
+Abbildung~\ref{fig:rollierend} zeigt daher die Korrelation des
+Aktienportfolios A mit den drei Diversifikationsanlagen über ein rollierendes
+Fenster von 126 Handelstagen (etwa ein halbes Jahr).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{rollierende_korrelation.png}
+    \caption{Rollierende Korrelation des Aktienportfolios A mit Anleihen, Gold
+             und Rohstoffen (126 Handelstage)}
+    \label{fig:rollierend}
+\end{figure}
+
+Keine der Korrelationen ist im Zeitverlauf stabil. Die Korrelation zwischen
+Aktien und Bundesanleihen schwankt zwischen $-0{,}49$ und $+0{,}48$ und war in
+28\pct\ der Zeit positiv. Ihren Höchstwert erreichte sie im Februar 2023, also
+in einem Fenster, das die zweite Jahreshälfte 2022 abdeckt. In dieser Phase der
+schnellen Zinserhöhungen bewegten sich Aktien und Anleihen gemeinsam, weil
+beide von denselben Zinserwartungen getrieben wurden. Genau in der Phase, in
+der Schutz am dringendsten benötigt wurde, ging der Diversifikationseffekt der
+Anleihen damit verloren.
+
+Gold wies dagegen im ersten Halbjahr 2022 die niedrigste Korrelation zum
+Aktienportfolio auf (Minimum $-0{,}51$ im August 2022) und wirkte damit in der
+akuten Krisenphase als Absicherung. Der Rohstoffindex ist am wenigsten
+verlässlich: Seine Korrelation zu Aktien lag zu Beginn des Jahres 2022 bei
+$+0{,}42$, sank bis Mitte 2022 auf $-0{,}35$ und war in zwei Dritteln der Zeit
+positiv. Die rollierenden Korrelationen bestätigen damit, dass sich
+Diversifikationseffekte nicht aus langfristigen Durchschnittswerten ableiten
+lassen, sondern vom Marktumfeld abhängen.
+
+% -----------------------------------------------------
+\subsection{Effizienzlinie und Markowitz-Portfolio}
+\label{sec:markowitz}
+% -----------------------------------------------------
+
+Nach der Portfoliotheorie von Markowitz bilden alle Portfolios, die für ein
+gegebenes Risiko die höchste erwartete Rendite erzielen, die Effizienzlinie.
+Sie wurde für das gesamte Anlageuniversum ohne Leerverkäufe
+($0 \le w_i \le 1$, $\sum_i w_i = 1$) aus den annualisierten
+Durchschnittsrenditen und der Kovarianzmatrix des Gesamtzeitraums berechnet.
+Hervorgehoben sind das Minimum-Varianz-Portfolio (MVP) und das Portfolio mit
+der maximalen Sharpe Ratio (MSR), bei einem durchschnittlichen risikofreien Zins
+von 1{,}69\pct\ (Abbildung~\ref{fig:effizienzlinie}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{effizienzlinie.png}
+    \caption{Effizienzlinie, Portfolios A, B, C und DAX im Rendite-Risiko-Diagramm,
+             2021--2025}
+    \label{fig:effizienzlinie}
+\end{figure}
+
+Das MVP besteht zu 89\pct\ aus Bundesanleihen und erzielt bei einer
+Volatilität von 3{,}9\pct\ eine erwartete Rendite von praktisch null. Das
+MSR-Portfolio setzt sich zu 67\pct\ aus Gold, 15\pct\ Siemens, 14\pct\ SAP und
+4\pct\ Rohstoffen zusammen und erreicht eine erwartete Rendite von 18{,}2\pct\
+bei 11{,}3\pct\ Volatilität.
+
+Alle drei Portfolios und der DAX liegen deutlich unterhalb der Effizienzlinie.
+Bei der Volatilität von Portfolio C (14{,}0\pct) wäre auf der Effizienzlinie
+eine Rendite von 19{,}3\pct\ statt 11{,}7\pct\ möglich gewesen, bei der
+Volatilität des DAX (16{,}6\pct) 19{,}7\pct\ statt 12{,}8\pct.\footnote{Die
+Effizienzlinie basiert auf arithmetischen Durchschnittsrenditen
+($\bar{r} \cdot 252$). Die Werte weichen daher von den geometrischen Renditen in
+Tabelle~\ref{tab:portfolios} ab.}
+
+Diese Ergebnisse sind jedoch \emph{ex post} zu interpretieren: Die
+Effizienzlinie wurde mit genau den Daten berechnet, an denen sie gemessen wird.
+Das hohe Goldgewicht im MSR-Portfolio spiegelt die außergewöhnliche
+Wertentwicklung von Gold in den Jahren 2023 bis 2025 wider, die zu Beginn des
+Zeitraums nicht bekannt war. Ob ein Anleger mit dem Markowitz-Ansatz
+tatsächlich besser abgeschnitten hätte, wird im folgenden Abschnitt geprüft.
+
+% -----------------------------------------------------
+\subsection{Robustheit}
+\label{sec:robustheit}
+% -----------------------------------------------------
+
+\subsubsection*{Out-of-Sample-Test des Markowitz-Ansatzes}
+
+Um den Vorteil der Rückschau auszuschließen, werden die Gewichte des MSR- und
+des MVP-Portfolios ausschließlich mit Daten der Jahre 2021 und 2022 geschätzt
+(Trainingsperiode) und anschließend unverändert auf den Zeitraum 2023--2025
+angewendet (Testperiode). Als zusätzlicher Vergleich dient ein naiv
+gleichgewichtetes Portfolio (1/N) aus allen sechs Anlagen.
+
+Mit den Daten der Trainingsperiode setzt das MSR-Portfolio zu 81\pct\ auf den
+Rohstoffindex und zu 19\pct\ auf Siemens, das MVP zu 92\pct\ auf
+Bundesanleihen. Tabelle~\ref{tab:oos} zeigt die Ergebnisse.
+
+\begin{table}[H]
+    \centering
+    \caption{Out-of-Sample-Test: Gewichte geschätzt 2021--2022, angewendet 2023--2025}
+    \label{tab:oos}
+    \small
+    \begin{tabular}{lrrrr}
+        \toprule
+        & \multicolumn{1}{c}{Training 2021--2022} & \multicolumn{3}{c}{Test 2023--2025} \\
+        \cmidrule(lr){2-2} \cmidrule(lr){3-5}
+        Portfolio & Sharpe Ratio & Rendite p.\,a. & Volatilität p.\,a. & Sharpe Ratio \\
+        \midrule
+        MSR (optimiert)   &  1{,}35   &  5{,}5\pct & 11{,}8\pct &  0{,}26 \\
+        MVP (optimiert)   & $-1{,}30$ &  2{,}8\pct &  3{,}8\pct & $-0{,}04$ \\
+        1/N               &  0{,}17   & 19{,}2\pct & 11{,}0\pct &  1{,}37 \\
+        A                 & $-0{,}11$ & 27{,}5\pct & 21{,}1\pct &  1{,}11 \\
+        B                 & $-0{,}31$ & 17{,}1\pct & 12{,}5\pct &  1{,}09 \\
+        C                 & $-0{,}02$ & 20{,}0\pct & 12{,}7\pct &  1{,}26 \\
+        DAX               &  0{,}15   & 20{,}5\pct & 14{,}4\pct &  1{,}16 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{out_of_sample.png}
+    \caption{Wertentwicklung in der Testperiode 2023--2025 mit Gewichten aus
+             2021--2022}
+    \label{fig:oos}
+\end{figure}
+
+Das Ergebnis ist eindeutig: Das MSR-Portfolio, das in der Trainingsperiode mit
+einer Sharpe Ratio von 1{,}35 alle Alternativen übertraf, war in der
+Testperiode mit 0{,}26 nach dem MVP das schwächste aller Portfolios. Der
+Optimierer hatte fast vollständig auf den Rohstoffindex gesetzt, der 2021 und
+2022 stark gestiegen war, in den Folgejahren aber kaum noch Rendite erzielte.
+Das MVP erzielte mit 2{,}8\pct\ p.\,a. sogar weniger als der risikofreie Zins
+und weist eine negative Sharpe Ratio auf. Das naive 1/N-Portfolio erzielte
+dagegen die höchste Sharpe Ratio aller Varianten (1{,}37), gefolgt von
+Portfolio C (1{,}26).
+
+Dieses Ergebnis steht im Einklang mit der Literatur, nach der die
+Schätzfehler bei erwarteten Renditen die theoretischen Vorteile der
+Mean-Variance-Optimierung in der Praxis häufig aufzehren. Einschränkend ist
+anzumerken, dass nur eine einzige Aufteilung in Trainings- und Testperiode
+betrachtet und die Gewichte nicht periodisch neu geschätzt wurden; zudem ist
+die Trainingsperiode mit dem Krisenjahr 2022 untypisch.
+
+\subsubsection*{Rebalancing-Frequenz}
+
+Die bisherigen Ergebnisse beruhen auf monatlichem Rebalancing.
+Tabelle~\ref{tab:rebalancing} zeigt die Sharpe Ratio der Portfolios für
+alternative Frequenzen.
+
+\begin{table}[H]
+    \centering
+    \caption{Sharpe Ratio in Abhängigkeit von der Rebalancing-Frequenz, 2021--2025}
+    \label{tab:rebalancing}
+    \small
+    \begin{tabular}{lrrrr}
+        \toprule
+        Portfolio & ohne & jährlich & quartalsweise & monatlich \\
+        \midrule
+        A & 0{,}56 & 0{,}57 & 0{,}57 & 0{,}56 \\
+        B & 0{,}46 & 0{,}47 & 0{,}46 & 0{,}44 \\
+        C & 0{,}69 & 0{,}72 & 0{,}70 & 0{,}68 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Die Unterschiede sind gering; die Sharpe Ratio variiert um höchstens
+0{,}04. Die Rangfolge der Portfolios bleibt unabhängig von der Frequenz
+unverändert. Ohne Rebalancing weicht die Zusammensetzung jedoch deutlich von
+der Zielallokation ab (Abbildung~\ref{fig:drift}): Der Anleihenanteil in
+Portfolio B stieg während des Aktienrückgangs 2022 auf bis zu 45\pct\ und sank
+bis Ende 2025 auf 25\pct. Das Portfolio hätte damit seinen ursprünglichen
+Charakter als ausgewogenes Aktien-Anleihen-Portfolio verloren. Rebalancing ist
+somit weniger für die Rendite als für die Einhaltung der gewählten
+Risikostruktur von Bedeutung.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{gewichtsdrift_B.png}
+    \caption{Gewichte in Portfolio B ohne und mit monatlichem Rebalancing}
+    \label{fig:drift}
+\end{figure}
+
+\subsubsection*{Wahl des risikofreien Zinses}
+
+Mit einem konstanten risikofreien Zins von 2\pct\ anstelle der \euro STR
+ändern sich die Sharpe Ratios in den Teilperioden spürbar: 2021, als die
+\euro STR bei $-0{,}57$\pct\ lag, wären sie um 0{,}13 bis 0{,}21 niedriger, in
+der Periode 2023--2025 mit einem durchschnittlichen Zins von 3{,}0\pct\ um etwa
+0{,}05 bis 0{,}08 höher. Die Rangfolge der Portfolios innerhalb der Perioden
+bleibt bis auf Einzelfälle erhalten. Die Verwendung der tatsächlichen Zinsen
+ist dennoch wichtig: Erst mit ihr wird sichtbar, dass das MVP in der
+Testperiode keine Überschussrendite gegenüber einer risikolosen Geldanlage
+erzielte.
+
+\end{document}
