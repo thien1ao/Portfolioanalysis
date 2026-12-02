@@ -241,9 +241,6 @@ class PlotMaster:
 
         if normalize:
             ax.axhline(100, color="grey", linewidth=0.8, linestyle="--")
-            ax.set_title("Kursentwicklung (normiert)")
-        else:
-            ax.set_title("Entwicklung")
 
         ax.legend(ncol=2, fontsize=8)
         ax.grid(alpha=0.3)

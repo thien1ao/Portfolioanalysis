@@ -12,6 +12,8 @@
 \usepackage{tabularx}
 \usepackage{multirow}
 \usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{mygreen}{RGB}{0, 128, 0}
 \usepackage{float}
 \usepackage{caption}
 \captionsetup[table]{justification=centering}
@@ -73,7 +75,7 @@ Die Grundlage der Analyse bilden die täglichen Renditen der sechs Einzelanlagen
 
 \begin{table}[H]
 	\centering
-	\caption{Kennzahlen der Einzelanlagen}
+	\caption{Kennzahlen der Einzelanlagen, 2021--2025}
 	\label{tab:einzelanlagen}
 	\small
 	\begin{tabular}{lrrrrr}
@@ -93,35 +95,30 @@ Die Grundlage der Analyse bilden die täglichen Renditen der sechs Einzelanlagen
 	\end{tabular}
 \end{table}
 
-Die Ergebnisse aus Tabelle~\ref{tab:einzelanlagen} zeigen, dass sich die sechs Einzelanlagen im Betrachtungszeitraum deutlich in Rendite und Risiko unterscheiden. Besonders auffällig ist die Entwicklung von Gold. Es liefert nicht nur die höchste Gesamtrendite von $136{,}7\pct$, sondern weist mit $14{,}0\pct$ auch eine vergleichsweise geringe Volatilität sowie mit $-12{,}7\pct$ den geringsten maximalen Drawdown aller Anlagen auf. Folglich erzielt Gold mit einer Sharpe Ratio von 1{,}17 die beste risikoadjustierte Performance. Der Rohstoff-Index erreicht dagegen mit $67{,}7\pct$ nur etwa die Hälfte der Gesamtrendite von Gold, bei höherer Volatilität ($16{,}4\pct$) und einem mehr als doppelt so hohen Drawdown ($-28{,}0\pct$). Dieser Unterschied lässt sich darauf zurückführen, dass Gold insbesondere in wirtschaftlich unsicheren Zeiten als wertstabile Anlage gilt, während ein breiter Rohstoff-Index stark von konjunktursensitiven Komponenten wie Energie und Industriemetallen geprägt ist. \\
+Die Ergebnisse aus Tabelle~\ref{tab:einzelanlagen} zeigen, dass sich die sechs Einzelanlagen im Betrachtungszeitraum deutlich in Rendite und Risiko unterscheiden. Besonders auffällig ist die Entwicklung von Gold. Es liefert nicht nur die höchste Gesamtrendite von \textcolor[HTML]{008000}{$136{,}7\pct$}, sondern weist auch eine vergleichsweise geringe Volatilität sowie den geringsten maximalen Drawdown aller Anlagen auf. Der Rohstoff-Index erreicht hingegen mit \textcolor[HTML]{008000}{$67{,}7\pct$} nur etwa die Hälfte der Gesamtrendite von Gold, bei höherer Volatilität von \textcolor[HTML]{008000}{$16{,}4\pct$} und einem mehr als doppelt so hohen Drawdown von \textcolor{red}{$-28{,}0\pct$}. Dies lässt sich unter anderem dadurch erklären, dass Gold insbesondere in wirtschaftlich unsicheren Zeiten als Wertspeicher nachgefragt wird, während ein breiter Rohstoff-Index stark von konjunktursensitiven Komponenten geprägt ist. \\
 
-Im Aktiensegment zeigt sich ein heterogenes Bild. Den hohen Renditen von Siemens $132{,}5\pct$ und SAP $114{,}8\pct$ steht die nahezu stagnierende Entwicklung von Continental $0{,}7\pct$ gegenüber. Gleichzeitig weist Continental mit $34{,}6\pct$ die höchste Volatilität und mit $-60{,}1\pct$ den größten maximalen Drawdown. Somit wurde das höhere Risiko  nicht durch eine höhere Rendite kompensiert. \\
+Im Aktiensegment zeigt sich ein heterogenes Bild. Den hohen Renditen von Siemens (\textcolor[HTML]{008000}{$132{,}5\pct$}) und SAP (\textcolor[HTML]{008000}{$114{,}8\pct$}) steht die nahezu stagnierende Entwicklung von Continental ($0{,}7\pct$) gegenüber. Gleichzeitig weist Continental mit \textcolor[HTML]{008000}{$34{,}6\pct$} die höchste Volatilität und mit \textcolor{red}{$-60{,}1\pct$} den größten maximalen Drawdown. Somit wurde das höhere Risiko  nicht durch eine höhere Rendite kompensiert. \\
 
-Bundesanleihen weisen als einzige Anlage eine negative Gesamtrendite von $-8{,}6$\pct auf und erzielen mit $-0{,}79$ die niedrigste Sharpe Ratio aller betrachteten Anlagen. Da sie als sehr sichere Anlage gelten, ist dieses Ergebnis zunächst überraschend. Es lässt sich jedoch durch die Zinsentwicklung im Betrachtungszeitraum erklären: Zu Beginn lagen die Renditen deutscher Staatsanleihen nahe null bzw. im negativen Bereich, sodass die Kuponerträge kaum einen Puffer gegen Kursverluste boten. Mit dem deutlichen Zinsanstieg ab 2022 fielen die Anleihekurse aufgrund des inversen Zusammenhangs zwischen Zins und Kurs erheblich. Die geringe Volatilität von 4{,}3\pct ist typisch für Staatsanleihen hoher Bonität. Der maximale Drawdown von $-15{,}3$\pct erscheint im Vergleich zu den Aktien zwar moderat, stellt für diese Anlageklasse jedoch einen außergewöhnlich starken Rückgang dar.
+Da Bundesanleihen als sehr sichere Anlagen gelten, ist die geringe Volatilität von \textcolor[HTML]{008000}{$4{,}3,\pct$} zunächst nachvollziehbar. Bemerkenswert ist jedoch, dass sie als einzige Anlage eine negative Gesamtrendite von \textcolor{red}{$-8{,}6,\pct$} aufweisen. Zu Beginn des Betrachtungszeitraums befanden sich die Renditen deutscher Staatsanleihen im negativen Bereich, sodass die Anleger keinen positiven Zinsertrag erzielen konnten. Ab dem Jahr 2022 kehrte sich die Situation jedoch um. Der Anstieg der Marktzinsen führte aufgrund des inversen Zusammenhangs zwischen Zinssatz und Anleihekurs zu Kursverlusten, die sich in einem maximalen Drawdown von \textcolor{red}{$-15{,}3\pct$} widerspiegeln und erklären maßgeblich die negative Gesamtrendite. \\
+
+Abschließend lässt sich festhalten, dass insbesondere Gold aufgrund seiner vergleichsweise geringen Volatilität und seines niedrigen maximalen Drawdowns interessante Eigenschaften für die Portfoliodiversifikation aufweist. Allerdings lässt sich das Potenzial zur Risikoreduktion nicht allein anhand der Risikokennzahlen einzelner Anlagen beurteilen. Entscheidend ist vielmehr, wie sich die einzelnen Anlagen im Verhältnis zueinander entwickeln. Eine geringe oder negative Korrelation kann dazu beitragen, das Gesamtrisiko eines Portfolios zu reduzieren, selbst wenn einzelne Anlagen ein höheres Eigenrisiko aufweisen. Inwieweit diese Voraussetzung bei den untersuchten Anlagen erfüllt ist, wird anhand der Korrelationsmatrix in Abbildung 2 untersucht.
+
 
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.5\textwidth]{Korrelationsmatrix.png}
-	\caption{Korrelationsmatrix der täglichen Renditen, 2021--2025}
+	\includegraphics[width=0.55\textwidth]{Korrelationsmatrix.png}
+	\caption{Korrelationsmatrix, 2021--2025}
 	\label{fig:korrelation_gesamt}
 \end{figure}
 
-Nach der Klassifikation in Tabelle~\ref{tab:korrelation_staerke} sind die
-drei Aktien untereinander mittel bis hoch korreliert (0{,}30 bis 0{,}52),
-während die Korrelationen zwischen Aktien und Anleihen, Gold oder Rohstoffen
-vernachlässigbar bis gering sind ($-0{,}13$ bis $0{,}02$). Diese Anlagen
-bieten damit ein hohes Diversifikationspotenzial gegenüber Aktien. Ob es auch
-in der Stressphase 2022 Bestand hatte, wird in den
-Abschnitten~\ref{sec:teilperioden} und~\ref{sec:rollierend} untersucht.
+Die Korrelationsmatrix zeigt einen deutlichen Zusammenhang innerhalb des Aktiensegments, weshalb ein reines Aktienportfolio nur begrenztes Diversifikationspotenzial bietet. Die Korrelationen zwischen Aktien und Anleihen sowie zwischen Aktien und Rohstoffen sind hingegen gering bis vernachlässigbar, was auf eine starke Diversifikation schließen lässt.
 
-% -----------------------------------------------------
-\subsection{Portfolios A, B und C im Gesamtzeitraum}
+
+\subsection{Portfolios A, B und C}
 \label{sec:portfolios}
-% -----------------------------------------------------
-
-Untersucht werden drei Portfolios mit festen Zielgewichten
-(Tabelle~\ref{tab:gewichte}). Portfolio \textbf{A} besteht ausschließlich aus den drei Aktien. Portfolio \textbf{B} ergänzt die Aktien um 40\pct\ Bundesanleihen und entspricht damit der 60/40-Aktien-Anleihen-Aufteilung. Portfolio \textbf{C} bezieht zusätzlich Gold und den Rohstoffindex ein und ist damit über alle drei Anlageklassen gestreut.
+Zur Nutzung des Diversifikationseffektes werden drei Portfolios mit festen Zielgewichten betrachtet.
+Portfolio \textbf{A} besteht ausschließlich aus den drei Aktien. Portfolio \textbf{B} ergänzt die Aktien um 40\pct\ Bundesanleihen und entspricht damit der 60/40-Aktien-Anleihen-Aufteilung. Portfolio \textbf{C} bezieht zusätzlich Gold und den Rohstoff-Index ein und ist damit über alle drei Anlageklassen gestreut. Die Kennzahlen der Portfolios sind in Tabelle~\ref{tab:portfolios} zusammengefasst.
 
 \begin{table}[H]
 	\centering
@@ -144,36 +141,27 @@ Untersucht werden drei Portfolios mit festen Zielgewichten
 	\end{tabular}
 \end{table}
 
-Tabelle~\ref{tab:portfolios} vergleicht die drei Portfolios mit dem DAX über
-den Gesamtzeitraum.
 
 \begin{table}[H]
-    \centering
-    \caption{Kennzahlen der Portfolios und des DAX, 2021--2025}
-    \label{tab:portfolios}
-    \small
-    \begin{tabular}{lrrrr}
-        \toprule
-        & A: Aktien & B: Aktien-Anleihen & C: Diversifiziert & DAX \\
-        \midrule
-        Gesamtrendite          & 82{,}6\pct & 41{,}4\pct & 67{,}1\pct & 78{,}4\pct \\
-        Rendite p.\,a.         & 12{,}7\pct &  7{,}1\pct & 10{,}7\pct & 12{,}1\pct \\
-        Volatilität p.\,a.     & 23{,}3\pct & 13{,}9\pct & 14{,}0\pct & 16{,}6\pct \\
-        Max. Drawdown          & $-42{,}1$\pct & $-30{,}9$\pct & $-27{,}0$\pct & $-26{,}4$\pct \\
-        Sharpe Ratio           & 0{,}56 & 0{,}44 & 0{,}68 & 0{,}67 \\
-        VaR 95\pct\ (1 Tag)    & 2{,}3\pct & 1{,}4\pct & 1{,}4\pct & 1{,}7\pct \\
-        CVaR 95\pct\ (1 Tag)   & 3{,}3\pct & 2{,}0\pct & 2{,}0\pct & 2{,}4\pct \\
-        Diversifikationsquote  & 1{,}26 & 1{,}39 & 1{,}53 & -- \\
-        \bottomrule
-    \end{tabular}
+	\centering
+	\caption{Kennzahlen der Portfolios und des DAX, 2021--2025}
+	\label{tab:portfolios}
+	\small
+	\begin{tabular}{lrrrr}
+		\toprule
+		& A: Aktien & B: Aktien-Anleihen & C: Diversifiziert & DAX \\
+		\midrule
+		Gesamtrendite          & 82{,}6\pct & 41{,}4\pct & 67{,}1\pct & 78{,}4\pct \\
+		Rendite p.\,a.         & 12{,}7\pct &  7{,}1\pct & 10{,}7\pct & 12{,}1\pct \\
+		Volatilität p.\,a.     & 23{,}3\pct & 13{,}9\pct & 14{,}0\pct & 16{,}6\pct \\
+		Max. Drawdown          & $-42{,}1$\pct & $-30{,}9$\pct & $-27{,}0$\pct & $-26{,}4$\pct \\
+		Sharpe Ratio           & 0{,}56 & 0{,}44 & 0{,}68 & 0{,}67 \\
+		Diversifikationsquote  & 1{,}26 & 1{,}39 & 1{,}53 & -- \\
+		\bottomrule
+	\end{tabular}
 \end{table}
 
-Portfolio A erzielte mit 12{,}7\pct\ p.\,a. die höchste Rendite und liegt damit
-leicht über dem DAX. Dafür trug es mit einer Volatilität von 23{,}3\pct\ und
-einem maximalen Drawdown von $-42{,}1$\pct\ das mit Abstand höchste Risiko. Die
-Sharpe Ratio von 0{,}56 zeigt, dass die Mehrrendite das zusätzliche Risiko
-nicht ausgleicht: Drei Einzelaktien stellen eine Konzentration und keine
-ausreichende Diversifikation dar.
+Die Ergebnisse aus Tabelle~\ref{tab:portfolios} zeigen, dass Portfolio A erwartungsgemäß keine gute Auswahl für die Devirsifikation ist. Dies lässt 
 
 Portfolio B senkt die Volatilität durch die Beimischung von 40\pct\
 Bundesanleihen auf 13{,}9\pct, verliert jedoch überproportional an Rendite
