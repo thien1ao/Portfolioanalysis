@@ -255,11 +255,24 @@ class PlotMaster:
             ax.plot(wealth, color="black", ls="--", label=BENCHMARK_NAME)
 
         ax.axhline(1, color="grey", linewidth=0.8, linestyle="--")
-        ax.set_title("Wertentwicklung von 1 €")
         ax.set_ylabel("Vermögen in €")
         ax.legend()
         ax.grid(alpha=0.3)
         self.save(fig, "wertentwicklung.png")
+
+    def plot_period_performance(self, period="2022", benchmark_returns=None):
+        start, end = PERIODS[period]
+        fig, ax = plt.subplots(figsize=(10, 5))
+        for p in self.portfolios.values():
+            ax.plot(p.get_metrics(start, end).calculate_wealth_index() * 100, label=p.label)
+        if benchmark_returns is not None:
+            wealth = Metrics(benchmark_returns.loc[start:end]).calculate_wealth_index() * 100
+            ax.plot(wealth, color="black", ls="--", label=BENCHMARK_NAME)
+
+        ax.axhline(100, color="grey", linewidth=0.8, linestyle="--")
+        ax.legend()
+        ax.grid(alpha=0.3)
+        self.save(fig, f"kursentwicklung_{period.replace('–', '-')}.png")
 
     def plot_drawdown(self, start=None, end=None, benchmark_returns=None):
         fig, ax = plt.subplots(figsize=(10, 5))
@@ -270,7 +283,6 @@ class PlotMaster:
             drawdown = Metrics(benchmark_returns.loc[start:end]).calculate_drawdown()
             ax.plot(drawdown, color="black", ls="--", label=BENCHMARK_NAME)
 
-        ax.set_title("Drawdown")
         ax.yaxis.set_major_formatter(plt.matplotlib.ticker.PercentFormatter(1.0))
         ax.legend()
         ax.grid(alpha=0.3)
@@ -554,6 +566,7 @@ if __name__ == "__main__":
     plotter.plot_prices(prices, normalize=True, benchmark_prices=benchmark_prices)
     plotter.plot_wealth_index(benchmark_returns=benchmark_returns)
     plotter.plot_drawdown(benchmark_returns=benchmark_returns)
+    plotter.plot_period_performance("2022", benchmark_returns=benchmark_returns)
     plotter.plot_risk_contribution()
 
     plotter.plot_correlation_matrix(returns.corr())

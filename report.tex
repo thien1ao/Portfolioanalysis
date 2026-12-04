@@ -28,7 +28,7 @@
 \newcommand{\pct}{\,\%}
 
 \begin{document}
-\section{Übersicht}
+\section{Datengrundlage}
 
 Die historischen Kursdaten wurden von Yahoo Finance mithilfe der Python-Bibliothek \texttt{yfinance} bezogen. Der Untersuchungszeitraum beläuft sich vom 04.01.2021 bis 30.12.2025  und umfasst 1274 Handelstage. Die Auswahl der Aktien erfolgte unter  Berücksichtigung der Branchenzugehörigkeit, wobei \textbf{Siemens} (Industrie), \textbf{Continental} (Automobilzulieferer) und \textbf{SAP} (Software) herangezogen wurden. Ergänzend zu den Aktien wurden deutsche Staatsanleihen sowie Rohstoffanlagen in Form von Gold und einem breit diversifizierten Rohstoff-ETF aufgenommen. 
 
@@ -66,10 +66,10 @@ Die Kursentwicklungen dieser Anlagen wurden in ihrem Verlauf festgehalten und au
 	\label{fig:kursverlauf}
 \end{figure}
 
-\small{\textbf{Hinweis:} Für alle Anlagen werden bereinigte Schlusskurse  (\textit{Adjusted Close}) verwendet, die um Dividendenzahlungen und Aktiensplits korrigiert sind und
+\small{\textbf{Hinweis:} Für alle Anlagen werden bereinigte Schlusskurse verwendet, die um Dividendenzahlungen und Aktiensplits korrigiert sind und
 somit die Gesamtrendite abbilden.}
 
-\subsection{Rendite und Risiko im Zeitraum 2021 bis 2025}
+\section{Rendite- und Risikoprofil der Einzelanlagen}
 \label{sec:anlageklassen}
 Die Grundlage der Analyse bilden die täglichen Renditen der sechs Einzelanlagen. Um die Kennzahlen vergleichbar zu machen, werden Rendite und Volatilität mit der üblichen Konvention von 252 Handelstagen pro Jahr annualisiert. Die annualisierte Rendite wird als geometrische Durchschnittsrendite berechnet und berücksichtigt damit den Zinseszinseffekt über den gesamten Zeitraum. Zusätzlich wird die Sharpe Ratio berechnet. Sie dient als zentraler Indikator der risikoadjustierten Performance und zeigt, wie effizient eine Anlage Renditen im Verhältnis zum eingegangenen Risiko erwirtschaftet.
 
@@ -95,13 +95,14 @@ Die Grundlage der Analyse bilden die täglichen Renditen der sechs Einzelanlagen
 	\end{tabular}
 \end{table}
 
-Die Ergebnisse aus Tabelle~\ref{tab:einzelanlagen} zeigen, dass sich die sechs Einzelanlagen im Betrachtungszeitraum deutlich in Rendite und Risiko unterscheiden. Besonders auffällig ist die Entwicklung von Gold. Es liefert nicht nur die höchste Gesamtrendite von \textcolor[HTML]{008000}{$136{,}7\pct$}, sondern weist auch eine vergleichsweise geringe Volatilität sowie den geringsten maximalen Drawdown aller Anlagen auf. Der Rohstoff-Index erreicht hingegen mit \textcolor[HTML]{008000}{$67{,}7\pct$} nur etwa die Hälfte der Gesamtrendite von Gold, bei höherer Volatilität von \textcolor[HTML]{008000}{$16{,}4\pct$} und einem mehr als doppelt so hohen Drawdown von \textcolor{red}{$-28{,}0\pct$}. Dies lässt sich unter anderem dadurch erklären, dass Gold insbesondere in wirtschaftlich unsicheren Zeiten als Wertspeicher nachgefragt wird, während ein breiter Rohstoff-Index stark von konjunktursensitiven Komponenten geprägt ist. \\
+Besonders auffällig ist die Entwicklung von Gold. Es erzielt nicht nur die höchste Rendite von $18{,}6\pct$ p.\,a., sondern weist mit $14{,}0\pct$ p.\,a. auch eine vergleichsweise geringe Volatilität sowie den geringsten maximalen Drawdown aller Anlagen auf. Im Vergleich dazu fällt die Wertentwicklung des Rohstoff-Index deutlich schwächer aus. Diese Underperformance lässt sich unter anderem dadurch erklären, dass Gold insbesondere in wirtschaftlich unsicheren Zeiten als Wertspeicher nachgefragt wird, während ein breiter Rohstoff-Index stark von konjunktursensitiven Komponenten geprägt ist. \\
 
-Im Aktiensegment zeigt sich ein heterogenes Bild. Den hohen Renditen von Siemens (\textcolor[HTML]{008000}{$132{,}5\pct$}) und SAP (\textcolor[HTML]{008000}{$114{,}8\pct$}) steht die nahezu stagnierende Entwicklung von Continental ($0{,}7\pct$) gegenüber. Gleichzeitig weist Continental mit \textcolor[HTML]{008000}{$34{,}6\pct$} die höchste Volatilität und mit \textcolor{red}{$-60{,}1\pct$} den größten maximalen Drawdown. Somit wurde das höhere Risiko  nicht durch eine höhere Rendite kompensiert. \\
+Im Aktiensegment zeigt sich ein heterogenes Bild. Den hohen Renditen von Siemens ($18{,}2\pct$ p.\,a.) und SAP ($16{,}3\pct$ p.\,a.) steht die nahezu stagnierende Entwicklung von Continental ($0{,}1\pct$ p.\,a.) gegenüber. Gleichzeitig weist Continental mit $34{,}6\pct$ p.\,a. die höchste Volatilität und mit $-60{,}1\pct$ den größten maximalen Drawdown auf. Somit wurde das höhere Risiko nicht durch eine höhere Rendite kompensiert. \\
 
-Da Bundesanleihen als sehr sichere Anlagen gelten, ist die geringe Volatilität von \textcolor[HTML]{008000}{$4{,}3,\pct$} zunächst nachvollziehbar. Bemerkenswert ist jedoch, dass sie als einzige Anlage eine negative Gesamtrendite von \textcolor{red}{$-8{,}6,\pct$} aufweisen. Zu Beginn des Betrachtungszeitraums befanden sich die Renditen deutscher Staatsanleihen im negativen Bereich, sodass die Anleger keinen positiven Zinsertrag erzielen konnten. Ab dem Jahr 2022 kehrte sich die Situation jedoch um. Der Anstieg der Marktzinsen führte aufgrund des inversen Zusammenhangs zwischen Zinssatz und Anleihekurs zu Kursverlusten, die sich in einem maximalen Drawdown von \textcolor{red}{$-15{,}3\pct$} widerspiegeln und erklären maßgeblich die negative Gesamtrendite. \\
+Da Bundesanleihen als sehr sichere Anlagen gelten, ist die geringe Volatilität von $4{,}3\pct$ p.\,a. zunächst nachvollziehbar. Bemerkenswert ist jedoch, dass sie als einzige Anlage eine negative Rendite von $-1{,}8\pct$ p.\,a. aufweisen. Zu Beginn des Betrachtungszeitraums befanden sich die Renditen deutscher Staatsanleihen im negativen Bereich, sodass die Anleger keinen positiven Zinsertrag erzielen konnten. Ab dem Jahr 2022 kehrte sich die Situation jedoch um. Der Anstieg der Marktzinsen führte aufgrund des inversen Zusammenhangs zwischen Zinssatz und Anleihekurs zu Kursverlusten, die sich in einem maximalen Drawdown von $-15{,}3\pct$ widerspiegeln und erklären maßgeblich die negative Rendite. \\
 
-Abschließend lässt sich festhalten, dass insbesondere Gold aufgrund seiner vergleichsweise geringen Volatilität und seines niedrigen maximalen Drawdowns interessante Eigenschaften für die Portfoliodiversifikation aufweist. Allerdings lässt sich das Potenzial zur Risikoreduktion nicht allein anhand der Risikokennzahlen einzelner Anlagen beurteilen. Entscheidend ist vielmehr, wie sich die einzelnen Anlagen im Verhältnis zueinander entwickeln. Eine geringe oder negative Korrelation kann dazu beitragen, das Gesamtrisiko eines Portfolios zu reduzieren, selbst wenn einzelne Anlagen ein höheres Eigenrisiko aufweisen. Inwieweit diese Voraussetzung bei den untersuchten Anlagen erfüllt ist, wird anhand der Korrelationsmatrix in Abbildung 2 untersucht.
+Abschließend lässt sich festhalten, dass insbesondere Gold aufgrund seiner geringen Volatilität und seines niedrigen maximalen Drawdowns ein guter Kandidat für die Portfoliodiversifikation ist. Ob eine Anlage das Risiko eines Portfolios tatsächlich senkt, lässt sich jedoch nicht allein anhand ihrer eigenen Risikokennzahlen beurteilen. Entscheidend ist vielmehr, wie sich die Anlagen im Verhältnis zueinander entwickeln: Eine geringe oder negative Korrelation kann das Gesamtrisiko eines Portfolios reduzieren,
+selbst wenn einzelne Anlagen risikobehaftet sind. Inwieweit diese Voraussetzung bei den untersuchten Anlagen erfüllt ist, zeigt die Korrelationsmatrix in Abbildung 2.
 
 
 
@@ -112,12 +113,11 @@ Abschließend lässt sich festhalten, dass insbesondere Gold aufgrund seiner ver
 	\label{fig:korrelation_gesamt}
 \end{figure}
 
-Die Korrelationsmatrix zeigt einen deutlichen Zusammenhang innerhalb des Aktiensegments, weshalb ein reines Aktienportfolio nur begrenztes Diversifikationspotenzial bietet. Die Korrelationen zwischen Aktien und Anleihen sowie zwischen Aktien und Rohstoffen sind hingegen gering bis vernachlässigbar, was auf eine starke Diversifikation schließen lässt.
+Aus der Korrelationsmatrix ist ersichtlich, dass die Renditen der drei Aktien deutlich positiv miteinander korreliert sind. Dadurch ist das Diversifikationspotenzial innerhalb eines reinen Aktienportfolios begrenzt. Im Gegensatz dazu weisen die Aktienrenditen gegenüber Bundesanleihen und Gold leicht negative Korrelationen auf, was auf zusätzliche Diversifikationsvorteile durch die Beimischung dieser Anlageklassen hindeutet.
 
-
-\subsection{Portfolios A, B und C}
+\section{Konstruktion und Performance der Portfolios}
 \label{sec:portfolios}
-Zur Nutzung des Diversifikationseffektes werden drei Portfolios mit festen Zielgewichten betrachtet.
+Zur Nutzung des Diversifikationseffektes werden drei hypothetische Portfolios mit festen Zielgewichten betrachtet.
 Portfolio \textbf{A} besteht ausschließlich aus den drei Aktien. Portfolio \textbf{B} ergänzt die Aktien um 40\pct\ Bundesanleihen und entspricht damit der 60/40-Aktien-Anleihen-Aufteilung. Portfolio \textbf{C} bezieht zusätzlich Gold und den Rohstoff-Index ein und ist damit über alle drei Anlageklassen gestreut. Die Kennzahlen der Portfolios sind in Tabelle~\ref{tab:portfolios} zusammengefasst.
 
 \begin{table}[H]
@@ -132,7 +132,9 @@ Portfolio \textbf{A} besteht ausschließlich aus den drei Aktien. Portfolio \tex
 		Siemens        & 33{,}3\pct & 20\pct & 20\pct \\
 		Continental    & 33{,}3\pct & 20\pct & 20\pct \\
 		SAP            & 33{,}3\pct & 20\pct & 20\pct \\
+		\midrule
 		Bundesanleihen & --         & 40\pct & 20\pct \\
+		\midrule
 		Gold           & --         & --     & 10\pct \\
 		Rohstoff-Index & --         & --     & 10\pct \\
 		\midrule
@@ -144,7 +146,7 @@ Portfolio \textbf{A} besteht ausschließlich aus den drei Aktien. Portfolio \tex
 
 \begin{table}[H]
 	\centering
-	\caption{Kennzahlen der Portfolios und des DAX, 2021--2025}
+	\caption{Kennzahlen der Portfolios und des DAX}
 	\label{tab:portfolios}
 	\small
 	\begin{tabular}{lrrrr}
@@ -156,80 +158,43 @@ Portfolio \textbf{A} besteht ausschließlich aus den drei Aktien. Portfolio \tex
 		Volatilität p.\,a.     & 23{,}3\pct & 13{,}9\pct & 14{,}0\pct & 16{,}6\pct \\
 		Max. Drawdown          & $-42{,}1$\pct & $-30{,}9$\pct & $-27{,}0$\pct & $-26{,}4$\pct \\
 		Sharpe Ratio           & 0{,}56 & 0{,}44 & 0{,}68 & 0{,}67 \\
-		Diversifikationsquote  & 1{,}26 & 1{,}39 & 1{,}53 & -- \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
-Die Ergebnisse aus Tabelle~\ref{tab:portfolios} zeigen, dass Portfolio A erwartungsgemäß keine gute Auswahl für die Devirsifikation ist. Dies lässt 
+\pagebreak
 
-Portfolio B senkt die Volatilität durch die Beimischung von 40\pct\
-Bundesanleihen auf 13{,}9\pct, verliert jedoch überproportional an Rendite
-(7{,}1\pct\ p.\,a.) und weist mit 0{,}44 die niedrigste Sharpe Ratio auf. Der
-maximale Drawdown von $-30{,}9$\pct\ ist sogar tiefer als beim DAX. Die
-Anleihen haben ihre Rolle als Stabilisator im Untersuchungszeitraum somit nicht
-erfüllt.
-
-Portfolio C erreicht bei nahezu identischer Volatilität wie B (14{,}0\pct)
-eine um 3{,}6 Prozentpunkte höhere Rendite und die höchste Sharpe Ratio der
-drei Portfolios (0{,}68). Es liegt damit auf dem Niveau des DAX (0{,}67), bei
-geringerer Volatilität. Auch die Diversifikationsquote steigt von A über B zu C
-von 1{,}26 auf 1{,}53. Abbildung~\ref{fig:wertentwicklung} und
-Abbildung~\ref{fig:drawdown} zeigen die Wertentwicklung und die Drawdowns im
-Zeitverlauf.
+Der Vergleich zeigt, dass Portfolio A die höchste Rendite erzielt und damit sogar leicht über dem DAX liegt. Gleichzeitig weist es jedoch ein höheres Risikoprofil auf, das sich besonders in einer erhöhten Volatilität und einem größeren maximalen Drawdown widerspiegelt. Portfolio B und C dämpfen die Schwankungen des Gesamtportfolios durch die Beimischung zusätzlicher Anlageklassen und tragen somit zur Reduzierung der Volatilität sowie zu einer breiteren Diversifikation bei.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{wertentwicklung.png}
-    \caption{Wertentwicklung von 1\,\euro{} in den Portfolios und im DAX}
+    \caption{Wertentwicklung von 1\,\euro{}}
     \label{fig:wertentwicklung}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{drawdown.png}
-    \caption{Drawdowns der Portfolios und des DAX}
+    \caption{Drawdowns}
     \label{fig:drawdown}
 \end{figure}
 
-Die Wertentwicklung verdeutlicht, dass sich die Unterschiede zwischen den
-Portfolios vor allem im Jahr 2022 herausgebildet haben. Portfolio A fiel bis
-Herbst 2022 um mehr als 40\pct, während C und der DAX mit rund $-26$\pct\
-deutlich weniger verloren. In der anschließenden Erholung holte A diesen
-Rückstand wieder auf, B blieb dagegen dauerhaft hinter den übrigen
-Anlagen zurück.
+Wie bereits erwähnt, wirkt ein Portfolio aus 60 \% Aktien und 40 \% Anleihen zunächst ausgewogen. Fragt man jedoch, woher seine Schwankungen stammen, zeigt sich ein einseitiges Bild: Sie werden fast ausschließlich durch den Aktienanteil verursacht. Kapitalgewichte sagen jedoch wenig über die tatsächliche Risikoverteilung aus, da die einzelnen Anlagen unterschiedlich stark schwanken und sich ihre Renditen gegenseitig ausgleichen oder verstärken können. Der Risikobeitrag macht diese Verteilung sichtbar. \\
 
-Ein genauerer Blick auf die Risikostruktur zeigt allerdings eine Grenze der
-Diversifikation (Abbildung~\ref{fig:risikobeitrag}). Der Risikobeitrag einer
-Anlage misst, welcher Anteil der Portfoliovarianz auf sie entfällt:
-\begin{equation}
-    RC_i = \frac{w_i \, (\Sigma w)_i}{w^\top \Sigma \, w} .
-\end{equation}
+Ausgangspunkt ist die Portfoliovolatilität. Ihr marginaler Beitrag je Anlage gibt an, um wie viel sie steigt, wenn das Gewicht dieser Anlage ein wenig zunimmt. Multipliziert mit dem Gewicht ergibt sich der absolute Beitrag, geteilt durch die Portfoliovolatilität der relative Beitrag (Anteil am Risiko).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{risikobeitrag.png}
-    \caption{Gewichte und Risikobeiträge der Anlagen in den Portfolios}
+    \caption{Gewichte und Risikobeiträge der Anlagen}
     \label{fig:risikobeitrag}
 \end{figure}
 
-In allen drei Portfolios entfällt praktisch das gesamte Risiko auf die Aktien.
-In Portfolio B tragen die Anleihen bei einem Gewicht von 40\pct\ nur 0{,}2\pct\
-zum Risiko bei, in Portfolio C entfallen auf Anleihen, Gold und Rohstoffe
-zusammen nur rund 2\pct\ des Risikos, obwohl sie 40\pct\ des Kapitals
-ausmachen. Allein Continental verursacht mit einem Gewicht von 20\pct\ rund
-40\pct\ des Risikos. Die Beimischung niedrig korrelierter Anlagen senkt also
-das Gesamtrisiko, verändert aber nicht, woher das verbleibende Risiko stammt:
-Es bleibt ein Aktienrisiko.
-
-% -----------------------------------------------------
-\subsection{Teilperioden und das Jahr 2022}
+\section{Stabilität der Diversifikation}
 \label{sec:teilperioden}
-% -----------------------------------------------------
 
-Um die Stabilität der Ergebnisse zu prüfen, wird der Untersuchungszeitraum in
-drei Teilperioden zerlegt: das Aufschwungjahr 2021, das Krisenjahr 2022 und die
-Erholungsphase 2023--2025 (Tabelle~\ref{tab:teilperioden}).
+Um die Stabilität der Portfolioperformance auch in turbulenten Zeiten zu überprüfen, wird der Untersuchungszeitraum in drei Teilperioden zerlegt. Die entsprechenden Kennzahlen werden für jede Teilperiode erneut berechnet und in Tabelle 5 zusammengefasst. Abbildung 6 visualisiert ergänzend die Kursentwicklung der drei Portfolios.
 
 \begin{table}[H]
     \centering
@@ -259,23 +224,16 @@ Erholungsphase 2023--2025 (Tabelle~\ref{tab:teilperioden}).
             & DAX &  20{,}5\pct & 14{,}4\pct & $-16{,}0$\pct & 1{,}16 \\
         \bottomrule
     \end{tabular}
+
+    \vspace{1.5em}
+    \includegraphics[width=0.9\textwidth]{plots/kursentwicklung_2022.png}
+    \captionof{figure}{Kursentwicklung der Portfolios und des DAX im Jahr 2022}
+    \label{fig:kursentwicklung_2022}
 \end{table}
 
-Das Jahr 2022 war für alle Portfolios das entscheidende. Steigende Zinsen
-belasteten gleichzeitig Aktien und Anleihen: Siemens verlor 12{,}7\pct, SAP
-20{,}7\pct\ und Continental 37{,}1\pct; die Bundesanleihen fielen mit
-$-12{,}5$\pct\ fast so stark wie Siemens. Positive Renditen erzielten nur Gold
-($+7{,}1$\pct) und der Rohstoffindex ($+20{,}8$\pct).
+Die Aktienmärkte wurden im Jahr 2022 durch die Auswirkungen des Kriegs in der Ukraine belastet. Entsprechend erzielten alle drei Portfolios sowie der DAX eine negative Rendite. 
 
-Entsprechend verlor Portfolio B mit $-17{,}9$\pct\ deutlich mehr als
-Portfolio C ($-13{,}2$\pct): Die Anleihen in B fielen gemeinsam mit den Aktien,
-während Gold und Rohstoffe in C einen Teil der Verluste ausglichen. Der DAX
-verlor mit $-12{,}1$\pct\ am wenigsten. In den Jahren 2021 und 2022 erzielte
-der DAX die höchste Sharpe Ratio; Portfolio C übertrifft ihn erst in der
-Periode 2023--2025. Der Vorsprung von C im Gesamtzeitraum ist somit kein
-stabiles Ergebnis über alle Marktphasen hinweg.\footnote{Negative Sharpe
-Ratios sind nur eingeschränkt vergleichbar, da bei negativer Überschussrendite
-eine höhere Volatilität den Quotienten verbessert.}
+
 
 \begin{figure}[H]
     \centering
@@ -287,26 +245,19 @@ eine höhere Volatilität den Quotienten verbessert.}
     \label{fig:korrelation_perioden}
 \end{figure}
 
-Die Korrelationsmatrizen der Teilperioden
-(Abbildung~\ref{fig:korrelation_perioden}) zeigen, warum die Aktien in 2022
-kaum Schutz voreinander boten: Die durchschnittliche Korrelation zwischen den
-drei Aktien stieg von 0{,}38 im Jahr 2021 auf 0{,}61 im Jahr 2022 und sank
-danach wieder auf 0{,}37. In der Krise bewegten sich die Aktien also deutlich
-stärker im Gleichschritt. Die Korrelation zwischen Aktien und Anleihen blieb
-auf Tagesbasis dagegen auch 2022 nahe null ($-0{,}09$ bis $0{,}14$). Das
-Versagen der Anleihen ist daher weniger auf eine hohe Korrelation als auf ihre
-eigene negative Rendite zurückzuführen: Eine niedrige Korrelation schützt nicht,
-wenn beide Anlagen über das Jahr hinweg an Wert verlieren.
 
 % -----------------------------------------------------
-\subsection{Rollierende Korrelationen}
+\section{Rollierende Korrelationen}
 \label{sec:rollierend}
 % -----------------------------------------------------
 
-Korrelationen über ganze Jahre können kurzfristige Veränderungen verdecken.
-Abbildung~\ref{fig:rollierend} zeigt daher die Korrelation des
-Aktienportfolios A mit den drei Diversifikationsanlagen über ein rollierendes
-Fenster von 126 Handelstagen (etwa ein halbes Jahr).
+Die rollierende Korrelationsanalyse ermöglicht einen detaillierteren Blick auf
+die sich verändernden Abhängigkeiten zwischen den Anlagen. Verwendet wird ein
+Fenster von 126 Handelstagen, was etwa einem halben Handelsjahr entspricht.
+Ziel ist es nicht, die Korrelationsmatrizen der Teilperioden zu ersetzen,
+sondern zu zeigen, ob sich die Zusammenhänge zwischen dem Aktienportfolio A und
+den Diversifikationsanlagen allmählich verändern oder sich insbesondere in
+Krisenphasen wie dem Jahr 2022 sprunghaft verschieben.
 
 \begin{figure}[H]
     \centering
@@ -316,23 +267,37 @@ Fenster von 126 Handelstagen (etwa ein halbes Jahr).
     \label{fig:rollierend}
 \end{figure}
 
-Keine der Korrelationen ist im Zeitverlauf stabil. Die Korrelation zwischen
-Aktien und Bundesanleihen schwankt zwischen $-0{,}49$ und $+0{,}48$ und war in
-28\pct\ der Zeit positiv. Ihren Höchstwert erreichte sie im Februar 2023, also
-in einem Fenster, das die zweite Jahreshälfte 2022 abdeckt. In dieser Phase der
-schnellen Zinserhöhungen bewegten sich Aktien und Anleihen gemeinsam, weil
-beide von denselben Zinserwartungen getrieben wurden. Genau in der Phase, in
-der Schutz am dringendsten benötigt wurde, ging der Diversifikationseffekt der
-Anleihen damit verloren.
+Abbildung~\ref{fig:rollierend} zeigt, dass keine der Korrelationen im
+Zeitverlauf stabil ist. Die Korrelation zwischen Aktien und Bundesanleihen
+schwankt zwischen $-0{,}49$ und $+0{,}48$ und war in $28\pct$ der Zeit positiv.
+Ihren Höchstwert erreichte sie im Februar 2023, also in einem Fenster, das die
+zweite Jahreshälfte 2022 abdeckt. In dieser Phase der schnellen
+Zinserhöhungen bewegten sich Aktien und Anleihen gemeinsam, weil beide von
+denselben Zinserwartungen getrieben wurden. Genau in der Phase, in der Schutz
+am dringendsten benötigt wurde, ging der Diversifikationseffekt der Anleihen
+damit verloren. \\
+
+Dieses Ergebnis ergänzt die Korrelationsmatrizen aus
+Abschnitt~\ref{sec:teilperioden}. Die Jahreskorrelation zwischen Aktien und
+Anleihen von nahezu null im Jahr 2022 ist kein Hinweis auf eine stabile
+Unabhängigkeit, sondern ein Durchschnitt aus zwei gegensätzlichen Phasen: Im
+ersten Halbjahr 2022 lag die Korrelation bei $-0{,}31$, im zweiten Halbjahr bei
+$+0{,}24$. Der Jahreswert verdeckt also, dass sich der Zusammenhang innerhalb
+der Krise umgekehrt hat. \\
 
 Gold wies dagegen im ersten Halbjahr 2022 die niedrigste Korrelation zum
 Aktienportfolio auf (Minimum $-0{,}51$ im August 2022) und wirkte damit in der
-akuten Krisenphase als Absicherung. Der Rohstoffindex ist am wenigsten
-verlässlich: Seine Korrelation zu Aktien lag zu Beginn des Jahres 2022 bei
-$+0{,}42$, sank bis Mitte 2022 auf $-0{,}35$ und war in zwei Dritteln der Zeit
-positiv. Die rollierenden Korrelationen bestätigen damit, dass sich
-Diversifikationseffekte nicht aus langfristigen Durchschnittswerten ableiten
-lassen, sondern vom Marktumfeld abhängen.
+akuten Krisenphase als Absicherung. Ein dauerhaft sicherer Hafen ist Gold
+jedoch nicht, da seine Korrelation zu Aktien in anderen Phasen gegen null geht
+oder positiv wird. Der Rohstoff-Index ist am wenigsten verlässlich: Seine
+Korrelation zu Aktien lag zu Beginn des Jahres 2022 bei $+0{,}42$, sank bis
+Mitte 2022 auf $-0{,}35$ und war in zwei Dritteln der Zeit positiv. \\
+
+Die rollierenden Korrelationen bestätigen damit die zentrale Einschränkung
+statischer Korrelationen: Die Zusammenhänge zwischen den Anlagen verändern sich
+im Zeitverlauf, und der Zeitpunkt dieser Veränderungen ist entscheidend.
+Diversifikationseffekte lassen sich daher nicht aus langfristigen
+Durchschnittswerten ableiten, sondern hängen vom Marktumfeld ab.
 
 % -----------------------------------------------------
 \subsection{Effizienzlinie und Markowitz-Portfolio}
@@ -441,55 +406,5 @@ anzumerken, dass nur eine einzige Aufteilung in Trainings- und Testperiode
 betrachtet und die Gewichte nicht periodisch neu geschätzt wurden; zudem ist
 die Trainingsperiode mit dem Krisenjahr 2022 untypisch.
 
-\subsubsection*{Rebalancing-Frequenz}
-
-Die bisherigen Ergebnisse beruhen auf monatlichem Rebalancing.
-Tabelle~\ref{tab:rebalancing} zeigt die Sharpe Ratio der Portfolios für
-alternative Frequenzen.
-
-\begin{table}[H]
-    \centering
-    \caption{Sharpe Ratio in Abhängigkeit von der Rebalancing-Frequenz, 2021--2025}
-    \label{tab:rebalancing}
-    \small
-    \begin{tabular}{lrrrr}
-        \toprule
-        Portfolio & ohne & jährlich & quartalsweise & monatlich \\
-        \midrule
-        A & 0{,}56 & 0{,}57 & 0{,}57 & 0{,}56 \\
-        B & 0{,}46 & 0{,}47 & 0{,}46 & 0{,}44 \\
-        C & 0{,}69 & 0{,}72 & 0{,}70 & 0{,}68 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-Die Unterschiede sind gering; die Sharpe Ratio variiert um höchstens
-0{,}04. Die Rangfolge der Portfolios bleibt unabhängig von der Frequenz
-unverändert. Ohne Rebalancing weicht die Zusammensetzung jedoch deutlich von
-der Zielallokation ab (Abbildung~\ref{fig:drift}): Der Anleihenanteil in
-Portfolio B stieg während des Aktienrückgangs 2022 auf bis zu 45\pct\ und sank
-bis Ende 2025 auf 25\pct. Das Portfolio hätte damit seinen ursprünglichen
-Charakter als ausgewogenes Aktien-Anleihen-Portfolio verloren. Rebalancing ist
-somit weniger für die Rendite als für die Einhaltung der gewählten
-Risikostruktur von Bedeutung.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{gewichtsdrift_B.png}
-    \caption{Gewichte in Portfolio B ohne und mit monatlichem Rebalancing}
-    \label{fig:drift}
-\end{figure}
-
-\subsubsection*{Wahl des risikofreien Zinses}
-
-Mit einem konstanten risikofreien Zins von 2\pct\ anstelle der \euro STR
-ändern sich die Sharpe Ratios in den Teilperioden spürbar: 2021, als die
-\euro STR bei $-0{,}57$\pct\ lag, wären sie um 0{,}13 bis 0{,}21 niedriger, in
-der Periode 2023--2025 mit einem durchschnittlichen Zins von 3{,}0\pct\ um etwa
-0{,}05 bis 0{,}08 höher. Die Rangfolge der Portfolios innerhalb der Perioden
-bleibt bis auf Einzelfälle erhalten. Die Verwendung der tatsächlichen Zinsen
-ist dennoch wichtig: Erst mit ihr wird sichtbar, dass das MVP in der
-Testperiode keine Überschussrendite gegenüber einer risikolosen Geldanlage
-erzielte.
 
 \end{document}
