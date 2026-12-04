@@ -27,3 +27,4 @@ venv/
 *.nav
 *.snm
 *.xdv
+*.tex
